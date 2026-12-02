@@ -1,4 +1,3 @@
-package conexao;
 
 import java.awt.Font;
 import java.sql.SQLException;
