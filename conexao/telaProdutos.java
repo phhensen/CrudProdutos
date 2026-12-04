@@ -4,6 +4,8 @@ import java.sql.SQLException;
 import java.util.List;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+
+
 public class telaProdutos extends JFrame {
     // 1. Componentes da tela
      JLabel lblTitulo = new JLabel("Cadastro de Produtos — Empresa A");
@@ -232,7 +234,7 @@ public class telaProdutos extends JFrame {
             return;
         }
         try {
-            Produto p = BuscarProduto.buscarPorCodigo(codigo);
+           Produto p = dao.buscarPorCodigo(codigo);
             limpar();
             if (p == null) {
                 txtCodigo.setText(codigo);
@@ -259,7 +261,7 @@ public class telaProdutos extends JFrame {
         if (entrada == null) return;
         try {
             int limite = Integer.parseInt(entrada.trim());
-            List<Produto> produtos = EstoqueBaixo.listarEstoqueBaixo(limite);
+            List<Produto> produtos = dao.listarEstoqueBaixo(limite);
             limpar();
             modelo.setRowCount(0);
             for (Produto p : produtos) {
@@ -278,7 +280,7 @@ public class telaProdutos extends JFrame {
     // Desafio 3: valor total de todos os produtos
     private void valorEstoque() {
         try {
-            java.math.BigDecimal total = ValorEstoque.valorTotalEstoque();
+            java.math.BigDecimal total = dao.valorTotalEstoque();
             String valor = java.text.NumberFormat.getCurrencyInstance(
                 java.util.Locale.forLanguageTag("pt-BR")).format(total);
             JDialog janela = new JDialog(this, "Valor Total de Estoque", true);
@@ -308,15 +310,7 @@ public class telaProdutos extends JFrame {
     // Desafio 4: filtrar a tabela pela descrição
     private void pesquisarDescricao() {
         try {
-            String texto = txtPesquisa.getText().trim().toLowerCase(java.util.Locale.ROOT);
-            List<Produto> produtos = dao.listar();
-            List<Produto> encontrados = new java.util.ArrayList<>();
-            for (Produto p : produtos) {
-                if (p.getDescricao() != null
-                        && p.getDescricao().toLowerCase(java.util.Locale.ROOT).contains(texto)) {
-                    encontrados.add(p);
-                }
-            }
+            List<Produto> encontrados = dao.pesquisarDescricao(txtPesquisa.getText());
             limpar();
             modelo.setRowCount(0);
             for (Produto p : encontrados) {

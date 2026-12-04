@@ -3,3 +3,5 @@ db.properties
 # Arquivos gerados na compilação 
 bin/
 *.class
+# Credenciais do banco de dados
+db.properties

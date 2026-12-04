@@ -118,7 +118,7 @@ public class MenuProdutos {
          }
         }
     static void buscar() throws SQLException {
-        Produto p = BuscarProduto.buscarPorCodigo(lerTexto("Código do produto: "));
+        Produto p = dao.buscarPorCodigo(lerTexto("Código do produto: "));
         if (p == null) {
             System.out.println("Produto não encontrado.");
         } else {
@@ -128,13 +128,13 @@ public class MenuProdutos {
     }
 
     static void estoqueBaixo() throws SQLException {
-        List<Produto> produtos = EstoqueBaixo.listarEstoqueBaixo(lerInteiro("Informe o limite de estoque: "));
+       List<Produto> produtos = dao.listarEstoqueBaixo(lerInteiro("Informe o limite de estoque: "));
         if (produtos.isEmpty()) System.out.println("Nenhum produto encontrado.");
         for (Produto p : produtos) System.out.printf("%s (%d)%n", p.getCodigo(), p.getEstoque());
     }
 
     static void valorEstoque() throws SQLException {
         System.out.println("Valor total do estoque: " + java.text.NumberFormat.getCurrencyInstance(
-            java.util.Locale.forLanguageTag("pt-BR")).format(ValorEstoque.valorTotalEstoque()));
+            java.util.Locale.forLanguageTag("pt-BR")).format(dao.valorTotalEstoque()));
     }
 }
